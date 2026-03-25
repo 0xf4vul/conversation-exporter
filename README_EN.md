@@ -16,7 +16,7 @@ Request "Export conversation history" in your conversation, and the AI will auto
 ## Tech Stack
 
 - WorkBuddy file I/O tools
-- Automatic parsing of memory files (MEMORY.md and date files)
+- Automatic parsing of memory files (long-term memory and date files)
 - Automated data extraction and formatting
 
 ## License

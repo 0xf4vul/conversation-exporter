@@ -1,15 +1,8 @@
-# Conversation History Exporter
+# Conversation Exporter
 
-将 WorkBuddy 对话历史导出为 JSON、Markdown、TXT 三种格式的 Skill。
+将 WorkBuddy 对话历史导出为多种格式（JSON/Markdown/TXT），包含时间线、元数据、统计数据、成就里程碑和 Skills 使用记录，便于归档分析和分享。
 
-## 安装
-
-```bash
-# 已安装到
-~/.workbuddy/skills/conversation-exporter/
-```
-
-## 功能
+## 功能特性
 
 ### 支持的导出格式
 
@@ -27,7 +20,7 @@
 - ✅ Skills 使用记录
 - ✅ 自动化任务列表
 
-### 安全特性
+## 安全特性
 
 - ✅ UTF-8 编码（带 BOM），避免中文乱码
 - ✅ 本地处理，不涉及外部服务
@@ -36,7 +29,7 @@
 
 ## 使用方法
 
-### 对话中触发
+### 在对话中触发
 
 直接告诉 AI：
 - "导出对话历史"
@@ -45,16 +38,9 @@
 
 AI 会自动调用此 Skill。
 
-### 选项
-
-- **格式选择**：可指定导出 JSON/MD/TXT 或全部
-- **日期范围**：可指定导出特定时间段的对话
-- **事件过滤**：可按类型过滤事件
-- **详细程度**：简洁模式 vs 完整模式
-
 ## 输出示例
 
-导出后会生成以下文件：
+导出生成以下文件：
 
 ```
 对话历史_2026-03-25.json  # 结构化 JSON 数据
@@ -62,93 +48,37 @@ AI 会自动调用此 Skill。
 对话历史_2026-03-25.txt    # 纯文本
 ```
 
-## 文件编码
-
-所有文件使用 **UTF-8-sig** 编码（带 BOM）：
-
-- 避免 Windows 记事本打开乱码
-- 避免 Excel 导入中文乱码
-- 增强跨平台兼容性
-
-## 数据结构
-
-### JSON 格式示例
-
-```json
-{
-  "conversation_history": {
-    "metadata": {
-      "export_date": "2026-03-25T13:35:00",
-      "date_range": {
-        "start": "2026-03-23",
-        "end": "2026-03-25"
-      },
-      "workspace": "/path/to/workspace",
-      "project": "AI情报日签"
-    },
-    "timeline": [...],
-    "statistics": {...},
-    "achievements": [...],
-    "skills_summary": {...}
-  }
-}
-```
-
-### Markdown 格式示例
-
-```markdown
-# 对话历史摘要
-
-## 元数据
-- 导出日期：2026-03-25
-- 时间范围：2026-03-23 至 2026-03-25
-- 项目：AI情报日签
-
-## 时间线
-### 2026-03-23
-- [10:25] Skills 安装：安装前沿信息类 Skills
-...
-```
-
 ## 注意事项
 
-1. **隐私保护**
-   - 自动过滤 API Keys、密码等敏感信息
-   - 不导出完整对话内容，只保留摘要
-   - 用户可手动编辑删除敏感信息
+### 1. 隐私保护
+- ✅ 自动过滤 API Keys、密码等敏感信息
+- ✅ 不导出完整对话内容，只保留摘要
+- ✅ 用户可手动编辑删除敏感信息
 
-2. **性能**
-   - 大量历史数据可能影响导出速度
-   - 建议定期清理 7 天以上的工作记忆
+### 2. 性能
+- ⚠️ 大量历史数据可能影响导出速度
+- ✅ 建议定期清理 7 天以上的工作记忆
 
-3. **编码问题**
-   - 始终使用 UTF-8 编码
-   - 对于 Windows，使用 `utf-8-sig` 避免乱码
+### 3. 编码问题
+- ✅ 始终使用 UTF-8 编码
+- ✅ 对于 Windows，使用 `utf-8-sig` 避免乱码
 
 ## 技术细节
 
 ### 依赖的工具
-
 - `read_file` - 读取工作记忆文件
 - `write_to_file` - 写入导出文件
 - `list_dir` - 列出工作记忆目录
 
 ### 数据源
-
-- `.workbuddy/memory/MEMORY.md` - 长期记忆
-- `.workbuddy/memory/YYYY-MM-DD.md` - 日期日志
-- `.workbuddy/automations/` - 自动化任务配置
-
-### 无外部依赖
-
-- ✅ 不使用外部 API
-- ✅ 不依赖网络连接
-- ✅ 完全本地处理
+- WorkBuddy 工作记忆目录（长期记忆）
+- WorkBuddy 工作记忆目录（日期日志）
+- WorkBuddy 自动化任务目录
 
 ## 更新历史
 
-- **v1.0** (2026-03-25) - 初始版本
+- **v1.0** (2026-03-25): 初始版本
 
-## English Version
+## 许可证
 
-[English Documentation](README_EN.md)
+MIT License
